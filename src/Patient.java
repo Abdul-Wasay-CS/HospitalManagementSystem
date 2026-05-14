@@ -42,6 +42,13 @@ public class Patient extends Person implements Serializable {
         savePatientsToFile(patients);
     }
 
+    /*
+     * The data is stored as an ArrayList of Patient objects in the file. When
+     * reading, we read the entire ArrayList and then filter out the Patient objects
+     * to return a list of patients. This approach ensures that we can handle
+     * multiple patient records in the file and maintain the integrity of the data
+     * structure.
+     */
     public static ArrayList<Patient> readPatientObjectsFromFile() {
         ArrayList<Patient> patients = new ArrayList<>();
 
@@ -63,6 +70,14 @@ public class Patient extends Person implements Serializable {
         return patients;
     }
 
+    /*
+     * Since we already made the arraylist using readPatientObjectsFromFile()
+     * method, we can just call that method to read the patients from the file and
+     * then display them.
+     * 
+     * If someone has better idea, please open an isseue or a pull request to
+     * improve this method.
+     */
     public static void displayPatientObjectsFromFile() {
         ArrayList<Patient> patients = readPatientObjectsFromFile();
 

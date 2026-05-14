@@ -11,8 +11,23 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public class Appointment implements Serializable {
+    /*
+     * Represents an appointment in the hospital management system.
+     * The class provides methods to store an appointment
+     * to a file, read appointments from a file, display appointments, and update or
+     * delete appointments in the file.
+     * 
+     * It interacts with the Patient and Doctor
+     * classes by holding references to instances of these classes, allowing it to
+     * represent the relationship between a patient and a doctor for a specific
+     * appointment date. 
+     * 
+     * Appointment class is responsible for managing appointment-related
+     * data and operations, while the Patient and Doctor classes manage their
+     * respective data and operations.
+     */
     private static final long serialVersionUID = 1L;
-    private static final String FILE_NAME = "appointments.dat";
+    private static final String FILE_NAME = "appointments.ser";
 
     private LocalDate date;
     private Patient patient;
@@ -145,7 +160,8 @@ public class Appointment implements Serializable {
             return false;
         }
         Appointment that = (Appointment) object;
-        return Objects.equals(date, that.date) && Objects.equals(patient, that.patient) && Objects.equals(doctor, that.doctor);
+        return Objects.equals(date, that.date) && Objects.equals(patient, that.patient)
+                && Objects.equals(doctor, that.doctor);
     }
 
     @Override
